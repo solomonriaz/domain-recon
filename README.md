@@ -33,7 +33,7 @@ bit flips, hyphenation, TLD swaps and brand-plus-keyword
 mail (MX), and whether they use the **same name servers as the real
 domain**, which usually means the brand registered them defensively.
 Each name is scored with the hostname model from
-[phishing-url-edge](https://github.com/9oxj/phishing-url-edge) (ROC-AUC
+[phishing-url-edge](https://github.com/solomonriaz/phishing-url-edge) (ROC-AUC
 0.93 on hosts from unseen sites), copied into `recon/phish_model.json`.
 
 On a large payment brand, 72 of 99 generated lookalikes were registered.

@@ -6,7 +6,7 @@ import time
 import urllib.error
 import urllib.request
 
-USER_AGENT = "domain-recon/1.0 (+https://github.com/9oxj/domain-recon)"
+USER_AGENT = "domain-recon/1.0 (+https://github.com/solomonriaz/domain-recon)"
 
 
 def get_json(url: str, timeout: float = 20, tries: int = 3, headers: dict | None = None):

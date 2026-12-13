@@ -1,5 +1,5 @@
 """Score a hostname with the model from phishing-url-edge
-(github.com/9oxj/phishing-url-edge): hashed character n-grams into
+(github.com/solomonriaz/phishing-url-edge): hashed character n-grams into
 int8 logistic regression. phish_model.json is a copy of that repo's
 model/model.json, and this file repeats its feature code exactly."""
 
