@@ -1,5 +1,7 @@
 # domain-recon
 
+[![tests](https://github.com/solomonriaz/domain-recon/actions/workflows/tests.yml/badge.svg)](https://github.com/solomonriaz/domain-recon/actions/workflows/tests.yml)
+
 Map a domain's public infrastructure from one command: DNS, mail-spoofing
 protection, registration, hosting networks, certificates and subdomains,
 the live site's stack and security headers, and registered lookalike
