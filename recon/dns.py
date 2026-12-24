@@ -1,6 +1,7 @@
 """DNS over HTTPS (Cloudflare's JSON API), so lookups need no extra
 packages and never touch the target's own servers."""
 
+import re
 import urllib.parse
 
 from recon.net import get_json
@@ -9,11 +10,16 @@ DOH = "https://cloudflare-dns.com/dns-query?name={}&type={}"
 TYPES = ["A", "AAAA", "CNAME", "MX", "NS", "TXT", "CAA", "SOA"]
 
 
+def _text(data: str) -> str:
+    """The text of a TXT record. A long one comes in several quoted parts that belong together."""
+    return "".join(re.findall(r'"((?:[^"\\]|\\.)*)"', data)) or data
+
+
 def query(name: str, rtype: str) -> list[str]:
     data = get_json(DOH.format(urllib.parse.quote(name), rtype),
                     headers={"Accept": "application/dns-json"}) or {}
     want = {"A": 1, "NS": 2, "CNAME": 5, "SOA": 6, "MX": 15, "TXT": 16, "AAAA": 28, "CAA": 257}[rtype]
-    return [a["data"].strip('"') if rtype == "TXT" else a["data"]
+    return [_text(a["data"]) if rtype == "TXT" else a["data"]
             for a in data.get("Answer", []) if a.get("type") == want]
 
 
@@ -38,8 +44,8 @@ def email_security(domain: str, txt: list[str]) -> dict:
     findings = []
     if not spf:
         findings.append("no SPF record: anyone can claim to send mail from this domain")
-    elif spf.rstrip().endswith("+all"):
-        findings.append("SPF ends in +all, which allows every sender")
+    elif spf.lower().split()[-1] in ("+all", "all"):  # without a sign, it means +
+        findings.append(f"SPF ends in {spf.split()[-1]}, which allows every sender")
     elif spf.rstrip().endswith("?all"):
         findings.append("SPF ends in ?all (neutral), which does not reject spoofed mail")
     if not dmarc:
